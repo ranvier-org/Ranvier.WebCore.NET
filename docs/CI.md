@@ -53,7 +53,7 @@ workflow artifacts.
 To build or retry GPU runtimes alone, for example on a tag that predates the combined run:
 
 ```
-gh workflow run build.yml --repo ranvier-org/Ranvier.WebCore --ref v<VERSION> --field flavor=gpu --field rids=win-x64
+gh workflow run build.yml --repo ranvier-org/Ranvier.WebCore.NET --ref v<VERSION> --field flavor=gpu --field rids=win-x64
 ```
 
 A manual GPU run publishes its runtime packages only, not the default aggregate. Concurrency is keyed by tag and the

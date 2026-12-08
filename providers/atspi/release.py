@@ -79,7 +79,7 @@ def emit(payload, version, output, work, dotnet):
                         ('readme', 'PUBLIC-README.md')]:
         ET.SubElement(metadata, name).text = value
     ET.SubElement(metadata, 'license', type='file').text = 'NOTICE.md'
-    ET.SubElement(metadata, 'repository', type='git', url='https://github.com/ranvier-org/Ranvier.WebCore')
+    ET.SubElement(metadata, 'repository', type='git', url='https://github.com/ranvier-org/Ranvier.WebCore.NET')
     entries = ET.SubElement(package, 'files')
     for name, data in payload.items():
         path = PurePosixPath(name)

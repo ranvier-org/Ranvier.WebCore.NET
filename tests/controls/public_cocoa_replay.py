@@ -140,7 +140,7 @@ def final_acceptance(controller_exit, contract, default_appearance, run):
     in a run of the WebCore main branch."""
     return (controller_exit == 0 and contract.get('accepted') is True
             and default_appearance.get('acceptedAsReferences') is True
-            and run.get('repository') == 'ranvier-org/Ranvier.WebCore' and run.get('ref') == 'refs/heads/main')
+            and run.get('repository') == 'ranvier-org/Ranvier.WebCore.NET' and run.get('ref') == 'refs/heads/main')
 
 
 def main():
@@ -168,7 +168,7 @@ def main():
             raise ValueError('Require the independently audited producer artifact ID and SHA256')
         archive = output / 'producer-artifact.zip'
         with archive.open('wb') as stream:
-            subprocess.run(['gh', 'api', f"repos/ranvier-org/Ranvier.WebCore/actions/artifacts/{artifact['id']}/zip"],
+            subprocess.run(['gh', 'api', f"repos/ranvier-org/Ranvier.WebCore.NET/actions/artifacts/{artifact['id']}/zip"],
                            stdout=stream, check=True, timeout=180)
         if sha(archive) != artifact['sha256']:
             raise ValueError('Producer artifact bytes differ from independent review')
