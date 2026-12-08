@@ -174,7 +174,7 @@ class SccacheCachePolicyTests(unittest.TestCase):
             deleted.append(request.full_url.rsplit('/', 1)[-1])
             return Response()
 
-        result = policy.cleanup_main_prefix('https://api.github.test', 'test-token', 'ranvier-org/Ranvier.WebCore',
+        result = policy.cleanup_main_prefix('https://api.github.test', 'test-token', 'ranvier-org/Ranvier.WebCore.NET',
                                             policy.CACHE_PREFIX + '2026-W44', 'push', 'refs/heads/main', api)
         self.assertTrue(result.success)
         self.assertEqual(result.deleted_count, 1)
@@ -184,7 +184,7 @@ class SccacheCachePolicyTests(unittest.TestCase):
         def unexpected(*_args, **_kwargs):
             self.fail('cleanup must not call the API for an untrusted ref')
 
-        result = policy.cleanup_main_prefix('https://api.github.test', 'test-token', 'ranvier-org/Ranvier.WebCore',
+        result = policy.cleanup_main_prefix('https://api.github.test', 'test-token', 'ranvier-org/Ranvier.WebCore.NET',
                                             policy.CACHE_PREFIX + '2026-W44', 'pull_request',
                                             'refs/pull/7/merge', unexpected)
         self.assertFalse(result.success)
@@ -211,7 +211,7 @@ class SccacheCachePolicyTests(unittest.TestCase):
             return Response()
 
         result = policy.verify_saved_cache_size(
-            'https://api.github.test', 'test-token', 'ranvier-org/Ranvier.WebCore', entries[0]['key'],
+            'https://api.github.test', 'test-token', 'ranvier-org/Ranvier.WebCore.NET', entries[0]['key'],
             'push', 'refs/heads/main', api)
         self.assertTrue(result.verified)
         self.assertFalse(result.deleted)
@@ -242,12 +242,12 @@ class SccacheCachePolicyTests(unittest.TestCase):
             return Response()
 
         result = policy.verify_saved_cache_size(
-            'https://api.github.test', 'test-token', 'ranvier-org/Ranvier.WebCore', entries[0]['key'],
+            'https://api.github.test', 'test-token', 'ranvier-org/Ranvier.WebCore.NET', entries[0]['key'],
             'push', 'refs/heads/main', api)
         self.assertFalse(result.verified)
         self.assertTrue(result.deleted)
         self.assertEqual(result.reason, 'archive-too-large')
-        self.assertEqual(deleted, ['https://api.github.test/repos/ranvier-org/Ranvier.WebCore/actions/caches/16'])
+        self.assertEqual(deleted, ['https://api.github.test/repos/ranvier-org/Ranvier.WebCore.NET/actions/caches/16'])
 
     def test_skips_an_archive_over_the_hard_size_limit(self):
         result = self.eligible(cache_bytes=256 * 1024 * 1024 + 1)

@@ -80,7 +80,7 @@ class PublicReplayBundle(unittest.TestCase):
 
     def test_acceptance_requires_every_gate_and_a_main_branch_run(self):
         subject = load_subject()
-        main = dict(repository='ranvier-org/Ranvier.WebCore', ref='refs/heads/main', sha='b' * 40, run_id='1')
+        main = dict(repository='ranvier-org/Ranvier.WebCore.NET', ref='refs/heads/main', sha='b' * 40, run_id='1')
         passing = dict(accepted=True)
         references = dict(acceptedAsReferences=True)
         self.assertTrue(subject.final_acceptance(0, passing, references, main))
